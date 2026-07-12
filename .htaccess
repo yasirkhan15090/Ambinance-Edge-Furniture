@@ -1,0 +1,38 @@
+# Ambiance Edge - Live Server Configuration
+Options -Indexes
+
+# Enable Rewrite Engine
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Remove .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Sitemap Rewrite
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Protect Config and Includes Folders
+RewriteRule ^(config|includes)/ - [F,L]
+
+# Custom Error Pages
+ErrorDocument 404 /404.php
+
+# PHP Optimization for Production
+<IfModule any_mod_php>
+    <IfModule mod_php7.c>
+        php_value upload_max_filesize 64M
+        php_value post_max_size 64M
+        php_value max_execution_time 300
+    </IfModule>
+    <IfModule mod_php8.c>
+        php_value upload_max_filesize 64M
+        php_value post_max_size 64M
+        php_value max_execution_time 300
+    </IfModule>
+</IfModule>
